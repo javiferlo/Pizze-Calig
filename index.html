@@ -118,8 +118,14 @@
           .replaceAll('"', "&quot;")
           .replaceAll("'", "&#39;");
 
+      const normalizeAlergeno = (value) =>
+        String(value).replace(/[\uF000-\uFAFF]/g, (char) => {
+          const code = char.codePointAt(0);
+          return String.fromCodePoint(0x1f000 + code - 0xf000);
+        });
+
       const getArray = (str) =>
-        (str || "")
+        normalizeAlergeno(str || "")
           .split(",")
           .map((s) => s.trim())
           .filter(Boolean);
